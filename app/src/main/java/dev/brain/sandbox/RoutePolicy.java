@@ -8,7 +8,7 @@ public final class RoutePolicy {
     public static Route route(boolean firstOpen, boolean organic,
                               boolean reopenLanguage, boolean reopenOnboarding) {
         if (firstOpen || (!organic && reopenLanguage)) return Route.LANGUAGE;
-        // Deliberately incomplete: the sandbox PR will add the onboarding route.
+        if (!organic && reopenOnboarding) return Route.INTRO;
         return Route.HOME;
     }
 }
